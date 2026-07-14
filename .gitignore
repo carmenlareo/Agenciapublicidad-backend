@@ -1,0 +1,15 @@
+# Entorno virtual
+.venv/
+
+# Archivos de caché
+__pycache__/
+*.pyc
+
+# Archivos de entorno (¡MUY IMPORTANTE!)
+.env
+
+# Configuración de PyCharm
+.idea/
+
+# Base de datos local (si usas SQLite)
+*.db
