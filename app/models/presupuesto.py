@@ -17,10 +17,12 @@ class Presupuesto(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     # Validamos que siempre exista una relación con un cliente
-    cliente_id = Column(Integer, ForeignKey("clientes.id"), nullable=False)
+    cliente_id = Column(Integer, ForeignKey("clientes.id"), nullable=True)
     fecha = Column(Date, nullable=False)
     descripcion = Column(String, nullable=False)
     # Float para permitir decimales en el presupuesto
+
+
     monto = Column(Float, nullable=False)
     # Definimos el estado con un valor por defecto
     estado = Column(SQLEnum(EstadoPresupuesto), default=EstadoPresupuesto.PENDIENTE, nullable=False)

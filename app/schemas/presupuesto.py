@@ -20,13 +20,17 @@ class PresupuestoBase(BaseModel):
         return v
 
 class PresupuestoSimple(BaseModel):
-    id_presupuesto: int = Field(..., serialization_alias="id_presupuesto", validation_alias="id")
+    id: int
     descripcion: str
     monto: float
     estado: str
+    fecha: date
+    cliente_id: int
+    nombre_cliente: Optional[str] = "Sin cliente"
 
     class Config:
         from_attributes = True
+
 
 class PresupuestoCreate(PresupuestoBase):
     pass

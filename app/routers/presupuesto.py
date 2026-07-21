@@ -7,6 +7,8 @@ from app.schemas.presupuesto import PresupuestoSimple
 from app.schemas.registro import RegistroPresupuestoCompleto
 from app.models.cliente import Cliente
 from datetime import date
+from sqlalchemy.orm import joinedload
+from app.models.presupuesto import Presupuesto
 
 
 router = APIRouter(prefix="/presupuestos", tags=["Presupuestos"])
@@ -25,26 +27,53 @@ def listar_presupuestos(db: Session = Depends(get_db)):
     presupuestos = db.query(Presupuesto).all()
     return presupuestos
 
+
+
 # 2. CREAR
 @router.post("/", response_model=PresupuestoSimple)
 def crear_presupuesto(presupuesto: PresupuestoCreate, db: Session = Depends(get_db)):
     nuevo_presupuesto = Presupuesto(**presupuesto.dict())
     db.add(nuevo_presupuesto)
     db.commit()
-    db.refresh(nuevo_presupuesto)
 
-    # Aquí le asignamos el valor con el euro
-    # Creamos el objeto del esquema
-    resultado = PresupuestoSimple.model_validate(nuevo_presupuesto)
-    # Asignamos el valor formateado
-    resultado.monto_formateado = f"{nuevo_presupuesto.monto} €"
+    # Volvemos a consultar el presupuesto recién creado cargando la relación del cliente
+    presupuesto_con_cliente = db.query(Presupuesto).options(
+        joinedload(Presupuesto.cliente)
+    ).filter(Presupuesto.id == nuevo_presupuesto.id).first()
 
-    return resultado
+    # Construimos la respuesta mapeando el nombre del cliente correctamente
+    return PresupuestoSimple(
+        id=presupuesto_con_cliente.id,
+        descripcion=presupuesto_con_cliente.descripcion,
+        monto=presupuesto_con_cliente.monto,
+        estado=presupuesto_con_cliente.estado,
+        fecha=presupuesto_con_cliente.fecha,
+        cliente_id=presupuesto_con_cliente.cliente_id,
+        nombre_cliente=presupuesto_con_cliente.cliente.nombre if presupuesto_con_cliente.cliente else "Sin cliente"
+    )
+
+
 
 # 3. OBTENER
-@router.get("/{presupuesto_id}")
-def obtener_presupuesto(presupuesto_id: int, db: Session = Depends(get_db)):
-    return db.query(Presupuesto).filter(Presupuesto.id == presupuesto_id).first()
+@router.get("/", response_model=list[PresupuestoSimple])
+def obtener_presupuestos(db: Session = Depends(get_db)):
+    # Hacemos un join explícito para traer la tabla Cliente junto con Presupuesto
+    resultados = db.query(Presupuesto, Cliente).outerjoin(Cliente, Presupuesto.cliente_id == Cliente.id).all()
+
+    presupuestos_con_nombre = []
+    for presupuesto, cliente in resultados:
+        p_dict = {
+            "id": presupuesto.id,
+            "descripcion": presupuesto.descripcion,
+            "monto": presupuesto.monto,
+            "estado": presupuesto.estado,
+            "fecha": presupuesto.fecha,
+            "cliente_id": presupuesto.cliente_id,
+            "nombre_cliente": cliente.nombre if cliente else str(presupuesto.cliente_id)
+        }
+        presupuestos_con_nombre.append(p_dict)
+
+    return presupuestos_con_nombre
 
 # 4. ACTUALIZAR
 @router.put("/{presupuesto_id}")
@@ -94,4 +123,3 @@ def alta_cliente_y_presupuesto(datos: RegistroPresupuestoCompleto, db: Session =
     db.commit()
 
     return {"mensaje": "Alta exitosa", "cliente": cliente.nombre, "presupuesto_id": nuevo_presupuesto.id}
-
