@@ -30,28 +30,21 @@ def listar_presupuestos(db: Session = Depends(get_db)):
 
 
 # 2. CREAR
-@router.post("/", response_model=PresupuestoSimple)
+@router.post("/", response_model=PresupuestoSimple)  # O el esquema que utilice tu frontend
 def crear_presupuesto(presupuesto: PresupuestoCreate, db: Session = Depends(get_db)):
+    # 1. Crear la instancia del modelo con los datos recibidos
     nuevo_presupuesto = Presupuesto(**presupuesto.dict())
     db.add(nuevo_presupuesto)
     db.commit()
+    db.refresh(nuevo_presupuesto)
 
-    # Volvemos a consultar el presupuesto recién creado cargando la relación del cliente
-    presupuesto_con_cliente = db.query(Presupuesto).options(
+    # 2. Volver a consultar el registro cargando explícitamente la relación del cliente
+    # para que el esquema serialice correctamente el nombre_cliente sin romper el JSON
+    presupuesto_creado = db.query(Presupuesto).options(
         joinedload(Presupuesto.cliente)
     ).filter(Presupuesto.id == nuevo_presupuesto.id).first()
 
-    # Construimos la respuesta mapeando el nombre del cliente correctamente
-    return PresupuestoSimple(
-        id=presupuesto_con_cliente.id,
-        descripcion=presupuesto_con_cliente.descripcion,
-        monto=presupuesto_con_cliente.monto,
-        estado=presupuesto_con_cliente.estado,
-        fecha=presupuesto_con_cliente.fecha,
-        cliente_id=presupuesto_con_cliente.cliente_id,
-        nombre_cliente=presupuesto_con_cliente.cliente.nombre if presupuesto_con_cliente.cliente else "Sin cliente"
-    )
-
+    return presupuesto_creado
 
 
 # 3. OBTENER
