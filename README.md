@@ -1,6 +1,6 @@
 Agencia publicidad Backend desarrollada con FastAPI y PostgreSQL.
 
-##👥 Equipo
+## 👥 Equipo
 
 Carmen Lareo — @carmenlareo
 Proyecto desarrollado en el Bootcamp de Programación de Factoría F5.
@@ -34,10 +34,10 @@ git clone https://github.com/carmenlareo/Agenciapublicidad-backend.git
 python -m venv venv
 .\venv\Scripts\activate
 
-# 3. Instalar dependencias
+## 3. Instalar dependencias
 pip install -r requirements.txt
 
-# 4. Configurar variables de entorno
+## 4. Configurar variables de entorno
 Crea un archivo .env en la raíz del proyecto basándote en .env.example:
 
 APP_NAME=API agencia publicidad
@@ -56,14 +56,14 @@ DB_USER=postgres
 
 DB_PASSWORD=TU_PASSWORD
 
-# 5. Crear la base de datos
+## 5. Crear la base de datos
 Crea una base de datos Agenciapublicidad-backend en PostgreSQL. Las tablas se crean automáticamente al arrancar el servidor.
 
-# 6. Arrancar el servidor
+## 6. Arrancar el servidor
 uvicorn app.main:app --reload
 uvicorn app.main:app --reload --port 8000
 
-# Principios aplicados
+## Principios aplicados
 KISS — cada archivo tiene una única responsabilidad
 DRY — el patrón de 4 capas se repite igual para cada entidad
 YAGNI — solo se implementa lo necesario para cada entidad
