@@ -54,7 +54,7 @@ DB_NAME=agencia-publicidad
 
 DB_USER=postgres
 
-DB_PASSWORD=admin123
+DB_PASSWORD=TU_PASSWORD
 
 5. Crear la base de datos
 Crea una base de datos Agenciapublicidad-backend en PostgreSQL. Las tablas se crean automáticamente al arrancar el servidor.
