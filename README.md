@@ -1,4 +1,5 @@
-## Agencia publicidad Backend desarrollada con FastAPI y PostgreSQL.
+## Agencia publicidad Backend 
+Agencia publicidad desarrollada con FastAPI y PostgreSQL.
 
 ## 👥 Equipo
 
