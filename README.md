@@ -41,12 +41,19 @@ pip install -r requirements.txt
 Crea un archivo .env en la raíz del proyecto basándote en .env.example:
 
 APP_NAME=API agencia publicidad
+
 APP_VERSION=1.0.0
+
 APP_DESCRIPTION=API REST para gestión agencia publicidad
+
 DB_HOST=localhost
+
 DB_PORT=5432
+
 DB_NAME=agencia-publicidad
+
 DB_USER=postgres
+
 DB_PASSWORD=admin123
 
 5. Crear la base de datos
