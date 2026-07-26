@@ -1,11 +1,11 @@
 Agencia publicidad Backend desarrollada con FastAPI y PostgreSQL.
 
-# #👥 Equipo
+##👥 Equipo
 
 Carmen Lareo — @carmenlareo
 Proyecto desarrollado en el Bootcamp de Programación de Factoría F5.
 
-# 🛠️ Tecnologías
+## 🛠️ Tecnologías
 
 Tecnología	Versión	Uso
 
@@ -26,10 +26,10 @@ pytest	Latest	Tests automáticos
 uvicorn	
 
 🚀 Instalación y ejecución
-# 1. Clonar el repositorio
+## 1. Clonar el repositorio
 git clone https://github.com/carmenlareo/Agenciapublicidad-backend.git
 
-# 2. Crear y activar el entorno virtual
+## 2. Crear y activar el entorno virtual
 
 python -m venv venv
 .\venv\Scripts\activate
