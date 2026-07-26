@@ -1,11 +1,11 @@
 Agencia publicidad Backend desarrollada con FastAPI y PostgreSQL.
 
-# 👥 Equipo
+# #👥 Equipo
 
 Carmen Lareo — @carmenlareo
 Proyecto desarrollado en el Bootcamp de Programación de Factoría F5.
 
-# 🛠️ TECNOLOGIAS
+# 🛠️ Tecnologías
 
 Tecnología	Versión	Uso
 
