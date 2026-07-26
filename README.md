@@ -8,8 +8,6 @@ Proyecto desarrollado en el Bootcamp de Programación de Factoría F5.
 
 ## 🛠️ Tecnologías
 
-Tecnología	Versión	Uso
-
 Python - Lenguaje principal
 
 FastAPI	Latest	Framework de la API REST
