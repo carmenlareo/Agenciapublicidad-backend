@@ -54,7 +54,7 @@ Crea una base de datos Agenciapublicidad-backend en PostgreSQL. Las tablas se cr
 
 6. Arrancar el servidor
 uvicorn app.main:app --reload
-
+uvicorn app.main:app --reload --port 8000
 
 # Principios aplicados
 KISS — cada archivo tiene una única responsabilidad
