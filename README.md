@@ -5,15 +5,24 @@ Agencia publicidad Backend desarrollada con FastAPI y PostgreSQL.
 Carmen Lareo — @carmenlareo
 Proyecto desarrollado en el Bootcamp de Programación de Factoría F5.
 
-🛠️ Tecnologías
+🛠️ TECNOLOGIAS
+
 Tecnología	Versión	Uso
+
 Python - Lenguaje principal
+
 FastAPI	Latest	Framework de la API REST
+
 SQLAlchemy	2.0	ORM para la base de datos
+
 PostgreSQL	18	Base de datos relacional
+
 Pydantic	V2	Validación de datos
+
 psycopg	3	Driver de conexión a PostgreSQL
+
 pytest	Latest	Tests automáticos
+
 uvicorn	
 
 🚀 Instalación y ejecución
